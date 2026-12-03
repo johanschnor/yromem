@@ -1,0 +1,58 @@
+<img src="icon.png" alt="" width="72" height="72">
+
+# yromem
+
+**Long-term memory for Claude with a timeline.** An extension for Claude Desktop (MCP server) that lets Claude remember what you tell it across chats. When something changes, the old version is closed with a date instead of overwritten, so Claude knows both what is true now and what was true before.
+
+Everything stays on your own computer: compressed, encrypted with your own key and timestamped.
+
+**Price: €1, once.** No subscription. **[Buy yromem](https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08)** · [Product page](https://johanschnor.github.io/yromem/) · [Demo](https://johanschnor.github.io/yromem/demo/) · [Why a timeline](https://johanschnor.github.io/yromem/why/)
+
+> This repository has no source code. yromem is closed source and sold as a `.mcpb` extension. Right after payment you get the file and a personal licence key, also by email.
+
+## What it does
+
+- **A brief at the start of every chat:** today's date, what is true now, open tasks and the last two weeks, kept to a fixed token budget.
+- **Two clocks:** every memory records when it was true and when Claude learned it. Claude can answer "what is true now", "what was true in October" and "what did we believe in October".
+- **Close, don't overwrite:** a change closes the old memory and points to the new one. Conflicts on the same topic are flagged.
+- **Grows without filling the chat:** old events are condensed into monthly digests. The originals are archived and can be expanded.
+- **Local and private:** one SQLite file. Each memory is Brotli-compressed and AES-256-GCM encrypted; the key lives in the macOS Keychain (or a local key file). Search words are stored only as keyed hashes (HMAC).
+- **Tamper-evident:** every write goes into a hash-chained ledger.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `memory_brief` | Start-of-chat brief: date, current state, recent timeline |
+| `memory_remember` | Store one memory; supersede outdated ones without losing history |
+| `memory_recall` | Search memory, also "as of" a past date |
+| `memory_timeline` | Chronological view of what happened and what changed |
+| `memory_get` | Fetch full memories by id; expand digests |
+| `memory_invalidate` | Mark a memory as ended or retracted |
+| `memory_consolidate` | Condense old events into digests; originals stay archived |
+| `memory_purge` | Permanently erase one memory on request |
+| `memory_status` | Verify integrity, encryption and storage size |
+
+## Requirements
+
+- Claude Desktop on Mac, Windows or Linux
+- Node.js 22.13 or newer
+
+## Install
+
+1. [Buy](https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08) and download `yromem-….mcpb`.
+2. Double-click the file. Claude Desktop shows the extension.
+3. Paste the licence key (starts with `OFL1.`) into **Licence key** and click **Install**.
+4. Back up the encryption key once yromem has run. On Mac: `security find-generic-password -s yromem -a master-key -w`
+
+Full guide: https://johanschnor.github.io/yromem/
+
+## Limitations
+
+- Search matches words and names, including word endings, not meaning.
+- One user, one computer. No sync.
+
+## Licence and contact
+
+Personal licence, see [LICENSE](LICENSE). The file must not be shared.
+Questions: contact.offlist@gmail.com

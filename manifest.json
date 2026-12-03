@@ -1,0 +1,100 @@
+{
+  "manifest_version": "0.3",
+  "name": "yromem",
+  "display_name": "yromem – memory with a timeline",
+  "version": "1.0.0",
+  "description": "Local, encrypted and compressed long-term memory for Claude, with a timeline that never loses history.",
+  "long_description": "yromem gives Claude a long-term memory that stays on your own computer. Every memory is compressed (Brotli), encrypted (AES-256-GCM, key in the macOS Keychain or a local key file) and timestamped on two time axes: when something was true, and when Claude learned it. When something changes, the old version is closed instead of overwritten, so Claude can answer both \"what is true now\" and \"what was true in October\". Old events are condensed into digests to save context, while the originals stay archived. A hash-chained ledger detects tampering.\n\nWhen the extension is on, Claude reads a short brief at the start of every conversation. Nothing leaves your machine.\n\nDansk: Lokal, krypteret og komprimeret langtidshukommelse til Claude med en tidslinje, der aldrig mister historik.",
+  "author": {
+    "name": "Johan Schnor",
+    "url": "https://johanschnor.github.io"
+  },
+  "icon": "icon.png",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "keywords": [
+    "memory",
+    "timeline",
+    "encryption",
+    "local",
+    "privacy",
+    "hukommelse"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "src/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "--disable-warning=ExperimentalWarning",
+        "${__dirname}/src/server.js"
+      ],
+      "env": {
+        "YROMEM_LICENSE": "${user_config.license_key}",
+        "YROMEM_DIR": "${user_config.data_dir}"
+      }
+    }
+  },
+  "user_config": {
+    "license_key": {
+      "type": "string",
+      "title": "Licence key / Licensnøgle",
+      "description": "From the purchase email (starts with OFL1.). / Fra købsmailen (begynder med OFL1.).",
+      "sensitive": true,
+      "required": true
+    },
+    "data_dir": {
+      "type": "directory",
+      "title": "Memory folder (optional)",
+      "description": "Where the encrypted database is stored. Leave empty for ~/.yromem.",
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "memory_brief",
+      "description": "Start-of-conversation brief: current date, what is true now, recent timeline."
+    },
+    {
+      "name": "memory_remember",
+      "description": "Store a durable memory; supersede outdated ones without losing history."
+    },
+    {
+      "name": "memory_recall",
+      "description": "Search memory, also as of a past date."
+    },
+    {
+      "name": "memory_timeline",
+      "description": "Chronological view of what happened and what changed."
+    },
+    {
+      "name": "memory_get",
+      "description": "Fetch full memories by id; expand digests."
+    },
+    {
+      "name": "memory_invalidate",
+      "description": "Mark a memory as ended or retracted."
+    },
+    {
+      "name": "memory_consolidate",
+      "description": "Condense old events into digests; originals stay archived."
+    },
+    {
+      "name": "memory_purge",
+      "description": "Permanently erase one memory on request."
+    },
+    {
+      "name": "memory_status",
+      "description": "Verify integrity, encryption and storage size."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.13.0"
+    }
+  }
+}
