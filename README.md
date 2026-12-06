@@ -19,6 +19,14 @@ Everything stays on your own computer: compressed, encrypted with your own key a
 - **Local and private:** one SQLite file. Each memory is Brotli-compressed and AES-256-GCM encrypted; the key lives in the macOS Keychain (or a local key file). Search words are stored only as keyed hashes (HMAC).
 - **Tamper-evident:** every write goes into a hash-chained ledger.
 
+
+## yromem Team
+
+A shared, encrypted team memory next to everyone's personal one. Every team memory shows who added it,
+new teammates join with a QR code, and the key is replaced when someone leaves. No server: only encrypted
+files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
+**€5 once for the whole team:** https://buy.stripe.com/14AcN4dpg8FvbN95sBgjC09
+
 ## Tools
 
 | Tool | What it does |
