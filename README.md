@@ -50,7 +50,7 @@ Full guide: https://johanschnor.github.io/yromem/
 ## Limitations
 
 - Search matches words and names, including word endings, not meaning.
-- One user, one computer. No sync.
+- One user. Optional encrypted sync between your own computers through your iCloud Drive, Dropbox or OneDrive folder (since 1.1.0); connect a new computer by scanning a QR code; no yromem server.
 
 ## Licence and contact
 

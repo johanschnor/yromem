@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "yromem",
   "display_name": "yromem – memory with a timeline",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Local, encrypted and compressed long-term memory for Claude, with a timeline that never loses history.",
-  "long_description": "yromem gives Claude a long-term memory that stays on your own computer. Every memory is compressed (Brotli), encrypted (AES-256-GCM, key in the macOS Keychain or a local key file) and timestamped on two time axes: when something was true, and when Claude learned it. When something changes, the old version is closed instead of overwritten, so Claude can answer both \"what is true now\" and \"what was true in October\". Old events are condensed into digests to save context, while the originals stay archived. A hash-chained ledger detects tampering.\n\nWhen the extension is on, Claude reads a short brief at the start of every conversation. Nothing leaves your machine.\n\nDansk: Lokal, krypteret og komprimeret langtidshukommelse til Claude med en tidslinje, der aldrig mister historik.",
+  "long_description": "yromem gives Claude a long-term memory that stays on your own computer. Every memory is compressed (Brotli), encrypted (AES-256-GCM, key in the macOS Keychain or a local key file) and timestamped on two time axes: when something was true, and when Claude learned it. When something changes, the old version is closed instead of overwritten, so Claude can answer both \"what is true now\" and \"what was true in October\". Old events are condensed into digests to save context, while the originals stay archived. A hash-chained ledger detects tampering.\n\nOptional sync between your computers goes through a folder you already sync (iCloud Drive, Dropbox, OneDrive); only encrypted files are written there, so no server can read your memory.\n\nWhen the extension is on, Claude reads a short brief at the start of every conversation. Nothing leaves your machine.\n\nDansk: Lokal, krypteret og komprimeret langtidshukommelse til Claude med en tidslinje, der aldrig mister historik.",
   "author": {
     "name": "Johan Schnor",
     "url": "https://johanschnor.github.io"
@@ -30,7 +30,8 @@
       ],
       "env": {
         "YROMEM_LICENSE": "${user_config.license_key}",
-        "YROMEM_DIR": "${user_config.data_dir}"
+        "YROMEM_DIR": "${user_config.data_dir}",
+        "YROMEM_SYNC_DIR": "${user_config.sync_dir}"
       }
     }
   },
@@ -46,6 +47,12 @@
       "type": "directory",
       "title": "Memory folder (optional)",
       "description": "Where the encrypted database is stored. Leave empty for ~/.yromem.",
+      "required": false
+    },
+    "sync_dir": {
+      "type": "directory",
+      "title": "Sync folder (optional)",
+      "description": "To use the same memory on several computers: pick a folder that iCloud Drive, Dropbox or OneDrive syncs. Only encrypted files are written there. Then ask Claude to pair the new computer; you scan a QR code.",
       "required": false
     }
   },
@@ -83,8 +90,12 @@
       "description": "Permanently erase one memory on request."
     },
     {
+      "name": "memory_pair",
+      "description": "Connect another computer with a QR code (one-time code shown only in the browser)."
+    },
+    {
       "name": "memory_status",
-      "description": "Verify integrity, encryption and storage size."
+      "description": "Verify integrity, encryption, storage size and sync."
     }
   ],
   "compatibility": {
