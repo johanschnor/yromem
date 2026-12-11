@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "yromem",
   "display_name": "yromem – memory with a timeline",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Local, encrypted and compressed long-term memory for Claude, with a timeline that never loses history.",
   "long_description": "yromem gives Claude a long-term memory that stays on your own computer. Every memory is compressed (Brotli), encrypted (AES-256-GCM, key in the macOS Keychain or a local key file) and timestamped on two time axes: when something was true, and when Claude learned it. When something changes, the old version is closed instead of overwritten, so Claude can answer both \"what is true now\" and \"what was true in October\". Old events are condensed into digests to save context, while the originals stay archived. A hash-chained ledger detects tampering.\n\nOptional sync between your computers goes through a folder you already sync (iCloud Drive, Dropbox, OneDrive); only encrypted files are written there, so no server can read your memory.\n\nWith a team licence, a shared team memory sits next to your personal one: every team memory shows who added it, new teammates join with a QR code, and the key is replaced when someone leaves. It also goes only through a folder your team already shares, encrypted.\n\nWhen the extension is on, Claude reads a short brief at the start of every conversation. Nothing leaves your machine.\n\nDansk: Lokal, krypteret og komprimeret langtidshukommelse til Claude med en tidslinje, der aldrig mister historik.",
   "author": {
@@ -82,7 +82,7 @@
     },
     {
       "name": "memory_recall",
-      "description": "Search memory, also as of a past date."
+      "description": "Search memory by meaning and words, also as of a past date."
     },
     {
       "name": "memory_timeline",
@@ -115,6 +115,10 @@
     {
       "name": "memory_status",
       "description": "Verify integrity, encryption, storage size and sync."
+    },
+    {
+      "name": "memory_view",
+      "description": "Open a local page to see, search, edit and delete memories, with a timeline."
     }
   ],
   "compatibility": {
