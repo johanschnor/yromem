@@ -57,6 +57,10 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Memory that tidies itself (since 1.9.0)
+
+Appointments with a date are ended once their day is over. The brief and the overview page's *Tidy up* tab suggest memories that look outdated, each with a reason: near-duplicates said in other words, long-overdue tasks, "currently"-statements written long ago, and unimportant facts never used. The AI decides the obvious ones and asks about the rest (`memory_tidy`). Nothing is deleted: ended memories stay in the timeline.
+
 ### Import from ChatGPT, Claude or Notion (since 1.8.0)
 
 Paste saved memories from ChatGPT, Claude or Gemini on the overview page, or ask your AI to import a ChatGPT or Claude data export (`.zip` or `conversations.json`) or a Notion export (`.zip` or folder). The file is read on your own computer; only your own chat messages are used. Every import can be undone in one step (`memory_import`).
@@ -82,7 +86,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.8.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.9.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 
