@@ -57,6 +57,12 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Weekly recap, key backup and Windows (since 1.11.0)
+
+- **Weekly recap:** in the first conversation of a new week the AI offers a short look back on last week; `memory_recap` sums up any week or month, and the overview page has a recap view.
+- **Key backup:** `memory_key_backup` keeps an up-to-date copy of the memory key in a folder you choose (e.g. a USB stick). If the key is ever missing, yromem restores it from there by itself. The key is never shown in the chat.
+- **Meaning search on Windows:** now also on 64-bit Windows PCs (CPU only). If it cannot start there, word search is used.
+
 ### Where a memory comes from (since 1.10.0)
 
 Every new memory records the app (Claude, Claude Code, Codex or Cursor) and computer it came from, the user's own words as a short quote, and the conversation it was stored in. `memory_get` and the overview page's *Where from?* button show this together with earlier versions and what happened since, so the AI can answer "how do you know that?".
@@ -90,7 +96,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.10.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.11.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 
