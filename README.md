@@ -45,7 +45,7 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 ## Requirements
 
-- Claude Desktop on Mac, Windows or Linux
+- Claude Desktop, OpenAI Codex or Cursor, on Mac, Windows or Linux (other MCP apps work with a manual entry)
 - Node.js 22.13 or newer
 
 ## Install
@@ -56,6 +56,17 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 4. Back up the encryption key once yromem has run. On Mac: `security find-generic-password -s yromem -a master-key -w`
 
 Full guide: https://johanschnor.github.io/yromem/
+
+### Codex and Cursor (since 1.3.0)
+
+Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
+
+```bash
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.3.0.mcpb -C ~/.yromem/app
+node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
+```
+
+Guide: https://johanschnor.github.io/yromem/#codex-cursor
 
 ## Limitations
 
