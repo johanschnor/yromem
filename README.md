@@ -57,6 +57,10 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Reminders (since 1.7.0)
+
+Memories can have a due date, or repeat every year (birthdays, anniversaries). The brief at the start of each conversation begins with overdue and upcoming dates (from 14 days before) and tasks that have been open for more than 3 weeks.
+
 ### See and correct your memory (since 1.6.0)
 
 Ask your AI to "show me my memory" (tool `memory_view`) or run `yromem view`. A local page (127.0.0.1 only, nothing loaded from the internet) lets you search by meaning or words, edit a memory as a new version, mark it as no longer true or wrong, erase it, and follow the timeline.
@@ -74,7 +78,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.6.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.7.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 
