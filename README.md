@@ -57,12 +57,16 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Project memory (since 1.4.0)
+
+In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: commands, conventions, decisions and pitfalls. A project is recognised by its git remote, so it is the same on all your computers and for your teammates.
+
 ### Codex and Cursor (since 1.3.0)
 
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.3.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.4.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 
