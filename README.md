@@ -57,6 +57,10 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Import from ChatGPT, Claude or Notion (since 1.8.0)
+
+Paste saved memories from ChatGPT, Claude or Gemini on the overview page, or ask your AI to import a ChatGPT or Claude data export (`.zip` or `conversations.json`) or a Notion export (`.zip` or folder). The file is read on your own computer; only your own chat messages are used. Every import can be undone in one step (`memory_import`).
+
 ### Reminders (since 1.7.0)
 
 Memories can have a due date, or repeat every year (birthdays, anniversaries). The brief at the start of each conversation begins with overdue and upcoming dates (from 14 days before) and tasks that have been open for more than 3 weeks.
@@ -78,7 +82,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.7.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.8.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 
