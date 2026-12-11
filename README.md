@@ -57,6 +57,10 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Search that understands meaning (since 1.5.0)
+
+`memory_recall` finds memories by meaning as well as words: "which pets do I have" finds "I have a dog called Bølle", in Danish, English and about 50 other languages. A small language model (paraphrase-multilingual-MiniLM-L12-v2, Apache 2.0) is downloaded once (about 118 MB) and runs locally; the meaning vectors are stored encrypted. Needs a Mac with Apple Silicon; elsewhere search uses words.
+
 ### Project memory (since 1.4.0)
 
 In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: commands, conventions, decisions and pitfalls. A project is recognised by its git remote, so it is the same on all your computers and for your teammates.
@@ -66,7 +70,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.4.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.5.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 
