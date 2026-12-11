@@ -57,6 +57,12 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Secret guard and meaning search everywhere (since 1.12.0)
+
+- **Secrets are never stored:** yromem refuses passwords, PIN codes, API keys and tokens, private keys, card numbers, CPR numbers and IBANs, even if the AI tries, and tells the AI without repeating the secret. Imports skip such lines. Secrets stored before 1.12 are found once a day, hidden in the brief, and the AI asks whether to erase them (`memory_purge`).
+- **Meaning search on every computer:** Intel Macs, Linux (x64 and ARM) and Windows on ARM now use a WebAssembly version of the runtime (about 10 ms per search instead of 2, same results). It also takes over if the fast runtime cannot start.
+- **Smaller download:** 34 MB instead of 43 MB.
+
 ### Weekly recap, key backup and Windows (since 1.11.0)
 
 - **Weekly recap:** in the first conversation of a new week the AI offers a short look back on last week; `memory_recap` sums up any week or month, and the overview page has a recap view.
@@ -96,7 +102,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.11.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.12.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 
