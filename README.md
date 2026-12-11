@@ -8,6 +8,8 @@ Everything stays on your own computer: compressed, encrypted with your own key a
 
 **Price: €1, once.** No subscription. **[Buy yromem](https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08)** · [Product page](https://johanschnor.github.io/yromem/) · [Demo](https://johanschnor.github.io/yromem/demo/) · [Why a timeline](https://johanschnor.github.io/yromem/why/)
 
+[![yromem MCP server](https://mcprush.com/badge/yromem-mcp/card.svg)](https://mcprush.com/to/yromem-mcp?ref=badge)
+
 > This repository has no source code. yromem is closed source and sold as a `.mcpb` extension. Right after payment you get the file and a personal licence key, also by email.
 
 ## What it does
