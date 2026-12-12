@@ -1,0 +1,12 @@
+/test/
+/dist/
+/build/
+.gitignore
+.mcpbignore
+*.db
+*.db-*
+master.key
+test/.models
+/latest.json
+/aitest/
+/RELEASING.md

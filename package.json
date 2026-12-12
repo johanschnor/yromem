@@ -1,0 +1,33 @@
+{
+  "name": "yromem",
+  "version": "2.0.0",
+  "description": "Free, open-source memory across all your AI chats (MCP): local or in your cloud folder, encrypted and compressed",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "sh scripts/test.sh",
+    "build:mcpb": "sh scripts/build.sh",
+    "test:ai": "node --disable-warning=ExperimentalWarning aitest/run.mjs"
+  },
+  "author": "Johan Schnor",
+  "license": "MIT",
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "qrcode-generator": "2.0.4",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "bin": {
+    "yromem": "src/cli.js",
+    "yromem-mcp": "src/server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johanschnor/yromem.git"
+  },
+  "homepage": "https://github.com/johanschnor/yromem"
+}

@@ -2,15 +2,15 @@
   "manifest_version": "0.3",
   "name": "yromem",
   "display_name": "yromem",
-  "version": "1.17.3",
-  "description": "One memory across all your chats: remembers what you talked about and uses it in every new chat. Local or in your cloud folder, encrypted and compressed.",
-  "long_description": "One memory across all your chats. yromem remembers what you have talked about with your AI and uses it in every new chat, so you can ask \"what did we decide about the Novo invoice?\" weeks later, in another chat or another app.\n\n- Claude Code: also the Code tab in Claude Desktop: every conversation, in full, automatically.\n- Claude chats in the desktop app: facts about you, plus a running log of what came up: amounts, decisions, results.\n- Claude on the web and phone, and ChatGPT: import your data export, and every old chat becomes searchable in full.\n- Codex and Cursor: share the same memory.\n\nKept in a local folder on your computer, and if you like synced between your computers through your own cloud storage (iCloud Drive, Dropbox, OneDrive). Always encrypted (AES-256-GCM) and compressed (Brotli): no server, not even ours, can read it. Every memory is also timestamped on two time axes, when something was true and when Claude learned it, so old facts are closed instead of overwritten.\n\nOptional sync between your computers goes through a folder you already sync (iCloud Drive, Dropbox, OneDrive); only encrypted files are written there, so no server can read your memory.\n\nWith a team licence, a shared team memory sits next to your personal one: every team memory shows who added it, new teammates join with a QR code, and the key is replaced when someone leaves. It also goes only through a folder your team already shares, encrypted.\n\nWhen the extension is on, Claude reads a short brief at the start of every conversation. Nothing leaves your machine.\n\nDansk: Én hukommelse på tværs af alle dine chats. yromem husker, hvad du har talt med din AI om, og bruger det i hver ny chat. Lokalt eller i din egen sky-mappe, krypteret og komprimeret.",
+  "version": "2.0.0",
+  "description": "Free, open-source memory across all your chats: remembers what you talked about and uses it in every new chat. Local or in your cloud folder, encrypted and compressed.",
+  "long_description": "Free and open source (MIT).\n\nOne memory across all your chats. yromem remembers what you have talked about with your AI and uses it in every new chat, so you can ask \"what did we decide about the Novo invoice?\" weeks later, in another chat or another app.\n\n- Claude Code: also the Code tab in Claude Desktop: every conversation, in full, automatically.\n- Claude chats in the desktop app: facts about you, plus a running log of what came up: amounts, decisions, results.\n- Claude on the web and phone, and ChatGPT: import your data export, and every old chat becomes searchable in full.\n- Codex and Cursor: share the same memory.\n\nKept in a local folder on your computer, and if you like synced between your computers through your own cloud storage (iCloud Drive, Dropbox, OneDrive). Always encrypted (AES-256-GCM) and compressed (Brotli): no server, not even ours, can read it. Every memory is also timestamped on two time axes, when something was true and when Claude learned it, so old facts are closed instead of overwritten.\n\nOptional sync between your computers goes through a folder you already sync (iCloud Drive, Dropbox, OneDrive); only encrypted files are written there, so no server can read your memory.\n\nWith a shared Team folder, a team memory sits next to your personal one: every team memory shows who added it, new teammates join with a QR code, and the key is replaced when someone leaves. It also goes only through a folder your team already shares, encrypted.\n\nWhen the extension is on, Claude reads a short brief at the start of every conversation. Nothing leaves your machine.\n\nDansk: Én hukommelse på tværs af alle dine chats. yromem husker, hvad du har talt med din AI om, og bruger det i hver ny chat. Lokalt eller i din egen sky-mappe, krypteret og komprimeret.",
   "author": {
     "name": "Johan Schnor",
     "url": "https://johanschnor.github.io"
   },
   "icon": "icon.png",
-  "license": "SEE LICENSE IN LICENSE.txt",
+  "license": "MIT",
   "keywords": [
     "memory",
     "timeline",
@@ -29,7 +29,6 @@
         "${__dirname}/src/server.js"
       ],
       "env": {
-        "YROMEM_LICENSE": "${user_config.license_key}",
         "YROMEM_DIR": "${user_config.data_dir}",
         "YROMEM_SYNC_DIR": "${user_config.sync_dir}",
         "YROMEM_TEAM_SYNC_DIR": "${user_config.team_sync_dir}",
@@ -39,13 +38,6 @@
     }
   },
   "user_config": {
-    "license_key": {
-      "type": "string",
-      "title": "Licence key / Licensnøgle",
-      "description": "From the purchase email (starts with OFL1.). / Fra købsmailen (begynder med OFL1.).",
-      "sensitive": true,
-      "required": true
-    },
     "data_dir": {
       "type": "directory",
       "title": "Memory folder (leave empty)",
@@ -60,7 +52,7 @@
     },
     "team_sync_dir": {
       "type": "directory",
-      "title": "Team folder (optional, team licence)",
+      "title": "Team folder (optional)",
       "description": "A folder shared with your team in Dropbox, OneDrive or iCloud Drive. Gives Claude a shared, encrypted team memory next to your personal one. Join with a QR code from a teammate.",
       "required": false
     },
@@ -173,5 +165,10 @@
     "runtimes": {
       "node": ">=22.13.0"
     }
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/johanschnor/yromem"
+  },
+  "homepage": "https://github.com/johanschnor/yromem"
 }

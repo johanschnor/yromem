@@ -1,8 +1,8 @@
 {
-  "version": "1.17.3",
-  "date": "2026-12-12",
+  "version": "2.0.0",
+  "date": "2026-12-13",
   "highlights": [
-    "New description: one memory across all your chats",
-    "The chat log now stays in the background: Claude no longer says it saved something"
+    "yromem is now free and open source (MIT): no licence key needed, team memory included",
+    "Download the newest version any time from github.com/johanschnor/yromem/releases/latest"
   ]
 }

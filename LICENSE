@@ -1,20 +1,24 @@
-yromem – Personal and Team Use License
-Copyright (c) 2026 Johan Schnor. All rights reserved.
+MIT License
 
-You may install and use this software on computers you own or control, for
-personal or internal business use, and modify it for that use.
+Copyright (c) 2026 Johan Schnor
 
-Team licence ("yromem Team"): the buyer may give the software and the team
-licence key to the members of one team (people working together in the same
-company, organisation or project), who may each install and use it as above.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-You may not resell, redistribute, sublicense or publish the software or
-modified versions of it, in whole or in part, without written permission,
-except as allowed for a team licence above.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING LOSS OF
-DATA, ARISING FROM THE USE OF THE SOFTWARE. You are responsible for keeping a
-backup of your encryption key; without it your memory cannot be recovered.
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Keep a backup of your encryption key: without it your memory cannot be
+recovered.
