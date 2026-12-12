@@ -57,6 +57,12 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Fix for Claude Desktop (1.12.1)
+
+- The extension now starts in Claude Desktop's built-in Node.js. Earlier versions passed a warning flag before the script, which the built-in Node tried to run as the script, so the server stopped right after starting.
+- Meaning search runs as a thread inside Claude Desktop, which does not allow extensions to start separate processes from the app.
+- If you set up yromem by hand (Claude Code, Codex, Cursor), you can drop `--disable-warning=ExperimentalWarning` from the arguments; it still works with it.
+
 ### Secret guard and meaning search everywhere (since 1.12.0)
 
 - **Secrets are never stored:** yromem refuses passwords, PIN codes, API keys and tokens, private keys, card numbers, CPR numbers and IBANs, even if the AI tries, and tells the AI without repeating the secret. Imports skip such lines. Secrets stored before 1.12 are found once a day, hidden in the brief, and the AI asks whether to erase them (`memory_purge`).
@@ -102,7 +108,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.12.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.12.1.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 
