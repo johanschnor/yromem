@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "yromem",
   "display_name": "yromem – memory with a timeline",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "description": "Local, encrypted and compressed long-term memory for Claude, with a timeline that never loses history.",
   "long_description": "yromem gives Claude a long-term memory that stays on your own computer. Every memory is compressed (Brotli), encrypted (AES-256-GCM, key in the macOS Keychain or a local key file) and timestamped on two time axes: when something was true, and when Claude learned it. When something changes, the old version is closed instead of overwritten, so Claude can answer both \"what is true now\" and \"what was true in October\". Old events are condensed into digests to save context, while the originals stay archived. A hash-chained ledger detects tampering.\n\nOptional sync between your computers goes through a folder you already sync (iCloud Drive, Dropbox, OneDrive); only encrypted files are written there, so no server can read your memory.\n\nWith a team licence, a shared team memory sits next to your personal one: every team memory shows who added it, new teammates join with a QR code, and the key is replaced when someone leaves. It also goes only through a folder your team already shares, encrypted.\n\nWhen the extension is on, Claude reads a short brief at the start of every conversation. Nothing leaves your machine.\n\nDansk: Lokal, krypteret og komprimeret langtidshukommelse til Claude med en tidslinje, der aldrig mister historik.",
   "author": {
@@ -33,7 +33,8 @@
         "YROMEM_DIR": "${user_config.data_dir}",
         "YROMEM_SYNC_DIR": "${user_config.sync_dir}",
         "YROMEM_TEAM_SYNC_DIR": "${user_config.team_sync_dir}",
-        "YROMEM_MEMBER_NAME": "${user_config.member_name}"
+        "YROMEM_MEMBER_NAME": "${user_config.member_name}",
+        "YROMEM_ARCHIVE": "${user_config.archive_conversations}"
       }
     }
   },
@@ -67,6 +68,13 @@
       "type": "string",
       "title": "Your name in the team (optional)",
       "description": "Shown on the team memories you add, e.g. \"Maria\". Default: your computer user name.",
+      "required": false
+    },
+    "archive_conversations": {
+      "type": "boolean",
+      "title": "Keep full conversations (Claude Code)",
+      "description": "Keep an encrypted copy of your Claude Code conversations on this computer, so you can ask about earlier conversations. Turn off to keep only the memories. / Gem en krypteret kopi af dine Claude Code-samtaler på denne computer, så du kan spørge til tidligere samtaler.",
+      "default": true,
       "required": false
     }
   },
@@ -138,6 +146,18 @@
     {
       "name": "memory_export",
       "description": "Export all memories as plain Markdown files (Obsidian-ready), so you are never locked in"
+    },
+    {
+      "name": "conversation_search",
+      "description": "Search the full text of earlier conversations (Claude Code on this computer and imported Claude/ChatGPT chats) by words and meaning."
+    },
+    {
+      "name": "conversation_read",
+      "description": "Read an earlier conversation from the archive, a page at a time."
+    },
+    {
+      "name": "conversation_forget",
+      "description": "Permanently remove one conversation from the archive (on explicit request)."
     }
   ],
   "compatibility": {
