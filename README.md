@@ -57,6 +57,10 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Setup check (since 1.14.0)
+
+- If yromem starts with an empty memory folder while memories exist in `~/.yromem`, the AI explains how to point yromem back (leave "Memory folder" empty) instead of offering to copy the memories, which would duplicate them. It also notices two different yromem servers running in the same app. Only the number of memories in the other folder is read, never their content.
+
 ### Update notices (since 1.13.0)
 
 - Once a day yromem reads `latest.json` in this repository (newest version and highlights). Nothing about the user or the memory is sent. When a newer version is out, the AI mentions it once (and again after a week), pointing to the download link in the purchase email, which always gives the newest version. `memory_status` shows whether yromem is up to date. Turn it off with `YROMEM_UPDATE_CHECK=off`.
@@ -112,7 +116,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.13.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.14.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 

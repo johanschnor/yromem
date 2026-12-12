@@ -1,8 +1,8 @@
 {
-  "version": "1.13.0",
+  "version": "1.14.0",
   "date": "2026-12-12",
   "highlights": [
-    "Starts reliably in Claude Desktop (1.12.1 fixed a start problem)",
-    "yromem now tells you when a new version is out"
+    "Warns if yromem was set up with an empty memory folder while your memories are in ~/.yromem",
+    "Warns if two different yromem servers run in the same app"
   ]
 }
