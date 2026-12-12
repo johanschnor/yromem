@@ -61,7 +61,8 @@ Full guide: https://johanschnor.github.io/yromem/
 
 yromem keeps an encrypted, compressed copy of your Claude Code conversations on your computer, and of the Claude or
 ChatGPT chats in a data export you import. Ask *"what did we find out about the Novo invoice?"* and the AI searches them
-by words and meaning (`conversation_search`, `conversation_read`). Passwords, keys and card numbers are hidden before
+by words and meaning (`conversation_search`, `conversation_read`). In ordinary Claude chats, which are not saved on your computer,
+the AI keeps a short log as you go (`conversation_log`, since 1.17.0). Passwords, keys and card numbers are hidden before
 anything is stored. Turn it off with **Keep full conversations** in the extension settings.
 
 ### Welcome and Markdown export (since 1.15.0)
@@ -128,7 +129,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.16.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.17.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 

@@ -1,8 +1,8 @@
 {
-  "version": "1.16.0",
+  "version": "1.17.0",
   "date": "2026-12-12",
   "highlights": [
-    "Ask about earlier conversations: Claude Code conversations and imported Claude or ChatGPT chats are kept in full, encrypted and searchable",
-    "Fixes yromem not starting when the Memory folder setting is left empty"
+    "Ordinary Claude chats are logged as you go (amounts, decisions, results), so you can ask about them later",
+    "Ask about earlier conversations: Claude Code conversations and imported chats are kept in full, encrypted and searchable"
   ]
 }
