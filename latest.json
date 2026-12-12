@@ -1,7 +1,8 @@
 {
-  "version": "1.17.0",
+  "version": "1.17.1",
   "date": "2026-12-12",
   "highlights": [
+    "New look: shorter name and a transparent icon",
     "Ordinary Claude chats are logged as you go (amounts, decisions, results), so you can ask about them later",
     "Ask about earlier conversations: Claude Code conversations and imported chats are kept in full, encrypted and searchable"
   ]
