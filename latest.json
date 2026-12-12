@@ -1,8 +1,8 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "date": "2026-12-12",
   "highlights": [
-    "Warns if yromem was set up with an empty memory folder while your memories are in ~/.yromem",
-    "Warns if two different yromem servers run in the same app"
+    "Export your memories as Markdown files that open in Obsidian",
+    "A short welcome for new users, with an offer to bring in what ChatGPT or Claude already knows"
   ]
 }

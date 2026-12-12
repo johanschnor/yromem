@@ -57,6 +57,11 @@ files in a folder your team already shares (Dropbox, OneDrive, iCloud Drive).
 
 Full guide: https://johanschnor.github.io/yromem/
 
+### Welcome and Markdown export (since 1.15.0)
+
+- In the first conversations, while the memory is almost empty, the AI says in two short lines that it now remembers across conversations and offers to bring in what ChatGPT or Claude already knows.
+- `memory_export` (or `yromem export-md [folder]`) writes all memories as plain Markdown files: what is true now, a timeline by month, the history, and one linked note per person or thing, so the folder opens as an Obsidian vault. The files are not encrypted.
+
 ### Setup check (since 1.14.0)
 
 - If yromem starts with an empty memory folder while memories exist in `~/.yromem`, the AI explains how to point yromem back (leave "Memory folder" empty) instead of offering to copy the memories, which would duplicate them. It also notices two different yromem servers running in the same app. Only the number of memories in the other folder is read, never their content.
@@ -116,7 +121,7 @@ In Codex, Cursor and Claude Code, yromem keeps a memory per code repository: com
 Unpack the `.mcpb` file (it is a zip file) and connect it. All AI apps on one computer share one memory, and team memory works across apps.
 
 ```bash
-mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.14.0.mcpb -C ~/.yromem/app
+mkdir -p ~/.yromem/app && tar -xf ~/Downloads/yromem-1.15.0.mcpb -C ~/.yromem/app
 node ~/.yromem/app/src/cli.js setup codex    # or: setup cursor
 ```
 
