@@ -2,9 +2,14 @@
 
 # yromem
 
-**Long-term memory for Claude with a timeline.** An extension for Claude Desktop (MCP server) that lets Claude remember what you tell it across chats. When something changes, the old version is closed with a date instead of overwritten, so Claude knows both what is true now and what was true before.
+**One memory across all your chats.** yromem remembers what you have talked about with your AI and uses it in every new chat, so you can ask "what did we decide about the Novo invoice?" weeks later, in another chat or another app.
 
-Everything stays on your own computer: compressed, encrypted with your own key and timestamped.
+- **Claude Code**: also the Code tab in Claude Desktop: every conversation, in full, automatically.
+- **Claude chats in the desktop app**: facts about you, plus a running log of what came up: amounts, decisions, results.
+- **Claude on the web and phone, and ChatGPT**: import your data export, and every old chat becomes searchable in full.
+- **Codex and Cursor**: share the same memory.
+
+Kept in a local folder on your computer, and if you like synced between your computers through your own cloud storage (iCloud Drive, Dropbox, OneDrive). Always encrypted (AES-256-GCM) and compressed (Brotli): no server, not even ours, can read it. When something changes, the old version is closed with a date instead of overwritten, so your AI knows both what is true now and what was true before.
 
 **Price: €1, once.** No subscription. **[Buy yromem](https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08)** · [Product page](https://johanschnor.github.io/yromem/) · [Demo](https://johanschnor.github.io/yromem/demo/) · [Why a timeline](https://johanschnor.github.io/yromem/why/)
 
