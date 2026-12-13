@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.johanschnor/yromem",
+  "title": "yromem",
+  "description": "Free memory across all your AI chats: remembers what you talked about. Local or cloud, encrypted.",
+  "repository": { "url": "https://github.com/johanschnor/yromem", "source": "github" },
+  "version": "2.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/johanschnor/yromem/releases/download/v2.0.0/yromem-2.0.0.mcpb",
+      "fileSha256": "61f3df4d70215a60cc27a1ece40e97cf6cbae64d1cc6bdf71db9a0786391d08a",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
