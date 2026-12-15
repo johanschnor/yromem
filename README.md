@@ -2,6 +2,8 @@
 
 **Free and open source (MIT).** [Download yromem.mcpb](https://github.com/johanschnor/yromem/releases/latest/download/yromem.mcpb) · *Dansk version længere nede.*
 
+[![yromem MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/johanschnor/yromem/badges/card.svg)](https://glama.ai/mcp/servers/johanschnor/yromem)
+
 **One memory across all your chats.** yromem remembers what you have talked about with your AI and uses it in every new chat, so you can ask "what did we decide about the Novo invoice?" weeks later, in another chat or another app.
 
 - **Claude Code**: also the Code tab in Claude Desktop: every conversation, in full, automatically.
